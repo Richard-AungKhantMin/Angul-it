@@ -1,0 +1,84 @@
+<div class="result-container">
+  <div class="result-content">
+    @if (sessionResults) {
+      <!-- Header -->
+      <div class="result-header">
+        <h1 class="title">Challenge Complete!</h1>
+        <p class="subtitle">Here are your results</p>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="summary-card" [class]="getPerformanceClass()">
+        <div class="score-circle">
+          <div class="score-value">{{ sessionResults.successRate }}%</div>
+          <div class="score-label">Success Rate</div>
+        </div>
+
+        <div class="performance-message">
+          {{ getPerformanceMessage() }}
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-value">{{ sessionResults.correctAnswers }}</div>
+            <div class="stat-label">Correct</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">{{ sessionResults.totalChallenges - sessionResults.correctAnswers }}</div>
+            <div class="stat-label">Incorrect</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Results -->
+      <div class="results-list">
+        <h2 class="section-title">Challenge Breakdown</h2>
+        
+        @for (result of results; track result.stageNumber) {
+          <div class="result-item" [class]="getResultClass(result)">
+            <div class="result-header-row">
+              <div class="result-number">
+                <span class="stage-badge">Stage {{ result.stageNumber + 1 }}</span>
+                <span class="type-badge">{{ result.challenge.type }}</span>
+              </div>
+              <div class="result-status">
+                <span class="status-icon">{{ getResultIcon(result) }}</span>
+                <span class="status-text">{{ result.isCorrect ? 'Correct' : 'Incorrect' }}</span>
+              </div>
+            </div>
+
+            <div class="result-details">
+              <p class="question">{{ result.challenge.question }}</p>
+              
+              <div class="answer-section">
+                <div class="answer-row">
+                  <span class="label">Your Answer:</span>
+                  <span class="value">{{ result.userAnswer }}</span>
+                </div>
+                @if (!result.isCorrect) {
+                  <div class="answer-row">
+                    <span class="label">Correct Answer:</span>
+                    <span class="value correct-answer">{{ result.challenge.correctAnswer }}</span>
+                  </div>
+                }
+              </div>
+
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="btn btn-primary btn-large" (click)="startNewChallenge()">
+          Start New Challenge
+        </button>
+      </div>
+
+    } @else {
+      <div class="loading">
+        <p>Loading results...</p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="home-container">
+  <div class="home-content">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="title">Angul-It</h1>
+      <p class="subtitle">Multi-Stage Captcha Challenge</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="welcome-card">
+        <h2>Welcome!</h2>
+        <p class="description">
+          Test your skills with our multi-stage captcha verification system.
+          Complete all challenges to prove you're human!
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <span class="icon">🖼️</span>
+            <span>Image Recognition</span>
+          </div>
+          <div class="feature">
+            <span class="icon">🔢</span>
+            <span>Math Problems</span>
+          </div>
+          <div class="feature">
+            <span class="icon">✍️</span>
+            <span>Text Challenges</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+          @if (hasExistingSession()) {
+            <button 
+              class="btn btn-secondary btn-large" 
+              (click)="continueChallenge()">
+              Continue Challenge
+            </button>
+          }
+          <button 
+            class="btn btn-primary btn-large" 
+            (click)="startChallenge()">
+            {{ hasExistingSession() ? 'Start New Challenge' : 'Start Challenge' }}
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built with Angular {{ '21' }} • Angul-It Captcha System</p>
+    </footer>
+  </div>
+</div>

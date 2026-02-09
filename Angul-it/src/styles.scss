@@ -1,0 +1,61 @@
+/* You can add global styles to this file, and also import other style files */
+
+// Global Resets and Base Styles
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  // Enable smooth scrolling
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  color: #333;
+  // Prevent text size adjustment on orientation change
+  -webkit-text-size-adjust: 100%;
+  // Improve touch interactions on mobile
+  -webkit-tap-highlight-color: transparent;
+}
+
+// Touch-friendly controls
+button, a, input, select, textarea {
+  // Minimum touch target size (Apple & Google guidelines)
+  min-height: 44px;
+  min-width: 44px;
+  
+  // Remove iOS styling
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+// Ensure images are responsive by default
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Improve focus visibility for accessibility and keyboard navigation
+:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
+}
+
+// Disable focus outline for mouse users
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Responsive breakpoints (mobile-first approach)
+// Mobile: default (up to 480px)
+// Tablet: 481px - 768px
+// Desktop: 769px+

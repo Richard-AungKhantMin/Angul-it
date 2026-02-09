@@ -1,0 +1,119 @@
+<div class="captcha-container">
+  <div class="captcha-content">
+    <!-- Progress Bar -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <span class="stage-info">Stage {{ currentStage + 1 }} of {{ totalStages }}</span>
+        <span class="progress-percentage">{{ getProgressPercentage() }}% Complete</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+      </div>
+    </div>
+
+    <!-- Challenge Card -->
+    @if (currentChallenge) {
+      <div class="challenge-card">
+        <h2 class="challenge-title">{{ currentChallenge.question }}</h2>
+
+        <form [formGroup]="challengeForm" (ngSubmit)="submitChallenge()">
+          <!-- Image Grid Challenge -->
+          @if (currentChallenge.type === ChallengeType.IMAGE) {
+            <div class="image-grid">
+              @for (image of currentChallenge.data.images; track image; let i = $index) {
+                <div 
+                  class="image-item"
+                  [class.selected]="isImageSelected(i)"
+                  (click)="toggleImageSelection(i)">
+                  <img [src]="image" [alt]="'Image ' + (i + 1)">
+                  <div class="image-overlay">
+                    @if (isImageSelected(i)) {
+                      <span class="checkmark">✓</span>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Math Challenge -->
+          @if (currentChallenge.type === ChallengeType.MATH) {
+            <div class="math-challenge">
+              <div class="equation">
+                {{ currentChallenge.data.equation }}
+              </div>
+              <input 
+                type="number" 
+                formControlName="answer"
+                class="input-field"
+                [class.invalid]="answerControl?.invalid && answerControl?.touched"
+                placeholder="Enter your answer"
+                (keydown)="preventInvalidChars($event)">
+              @if (answerControl?.invalid && answerControl?.touched) {
+                <p class="error-message">Answer is required</p>
+              }
+            </div>
+          }
+
+          <!-- Text Challenge -->
+          @if (currentChallenge.type === ChallengeType.TEXT) {
+            <div class="text-challenge">
+              @if (currentChallenge.data.imageUrl) {
+                <div class="captcha-image">
+                  <img [src]="currentChallenge.data.imageUrl" alt="Captcha text">
+                </div>
+              }
+              <input 
+                type="text" 
+                formControlName="answer"
+                class="input-field"
+                [class.invalid]="answerControl?.invalid && answerControl?.touched"
+                [placeholder]="currentChallenge.data.placeholder || 'Enter your answer'">
+              @if (answerControl?.invalid && answerControl?.touched) {
+                <p class="error-message">Answer is required</p>
+              }
+            </div>
+          }
+
+          <!-- Validation Error -->
+          @if (validationError) {
+            <div class="validation-error">
+              {{ validationError }}
+            </div>
+          }
+
+          <!-- Navigation Buttons -->
+          <div class="navigation">
+            <button 
+              type="button"
+              class="btn btn-secondary"
+              (click)="goHome()">
+              🏠 Home
+            </button>
+            <div class="nav-spacer"></div>
+            <button 
+              type="button"
+              class="btn btn-secondary"
+              [disabled]="!canGoPrevious()"
+              (click)="previousStage()">
+              ← Previous
+            </button>
+            <button 
+              type="submit"
+              class="btn btn-primary">
+              @if (currentStage < totalStages - 1) {
+                Next →
+              } @else {
+                Finish
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    } @else {
+      <div class="loading">
+        <p>Loading challenge...</p>
+      </div>
+    }
+  </div>
+</div>
