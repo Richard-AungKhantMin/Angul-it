@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:prod": "ng build --configuration production --base-href /Angul-it/",
+    "deploy": "ng build --configuration production --base-href /Angul-it/ && npx angular-cli-ghpages --dir=dist/angul-it/browser",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -37,6 +39,7 @@
     "@angular/build": "^21.1.2",
     "@angular/cli": "^21.1.2",
     "@angular/compiler-cli": "^21.1.0",
+    "angular-cli-ghpages": "^2.0.0",
     "jsdom": "^27.1.0",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
